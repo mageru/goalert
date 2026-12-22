@@ -37,11 +37,14 @@ Triggered for notification of a single alert.
     "Type": "Alert",
     "AlertID": 79685,
     "Summary": "Example Summary",
-    "Details": "Example Details..."
+    "Details": "Example Details...",
+    "ServiceID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "ServiceName": "Example Service",
     "Meta": {
         "example_field": "example_value",
         "example_field2": "example_value2"
-    }
+    },
+    "GoAlertURL": "https://<example.goalert.me>/alerts/79685"
 }
 ```
 
@@ -57,7 +60,8 @@ Triggered for notification of multiple alerts for a given service.
     "Type": "AlertBundle",
     "ServiceID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
     "ServiceName": "Example Service",
-    "Count": 6
+    "Count": 6,
+    "GoAlertURL": "https://<example.goalert.me>/services/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/alerts"
 }
 ```
 
@@ -72,6 +76,15 @@ Triggered for notification of a single alert status update.
     "AppName": "GoAlert",
     "Type": "AlertStatus",
     "AlertID": 79694,
-    "LogEntry": "Closed via test integration (Generic API)"
+    "Summary": "Example Summary",
+    "Details": "Example Details...",
+    "ServiceID": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "ServiceName": "Example Service",
+    "Meta": {
+        "example_field": "example_value",
+        "example_field2": "example_value2"
+    },
+    "LogEntry": "Closed via test integration (Generic API)",
+    "GoAlertURL": "https://<example.goalert.me>/alerts/79694"
 }
 ```
