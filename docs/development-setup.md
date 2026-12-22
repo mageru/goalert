@@ -3,11 +3,10 @@
 This guide assumes you have the following commands installed and available in your environment:
 
 - `docker`
-- `go` (>= 1.21)
-- `node` (>= 18)
+- `go` (Go 1.26, as specified in `go.mod`)
 - `make`
 
-**Note**: While GoAlert requires Go 1.23 for development, starting from Go 1.21, Go will automatically download and use the correct toolchain version specified in the project (`go 1.23` in `go.mod`). Therefore, Go 1.21 is the minimum version you need to have installed, but the latest version is recommended.
+GoAlert uses Bun for frontend tooling. The Makefile downloads the version pinned in `bun.version` to `bin/tools/bun` and uses it to install frontend dependencies in `node_modules`. You don't need to install Bun, Node.js, or Yarn separately for `make start`.
 
 ## Quick Start
 
@@ -25,16 +24,6 @@ Once the server is up, you can access the GoAlert UI at [http://localhost:3030](
 > **Security Note**: The default credentials are intended for development purposes only. If your development environment is accessible over a network, it's recommended to change the password to prevent unauthorized access.
 
 In development mode, you'll see a `Dev` item in the navigation bar. This allows you to configure and access additional integrations such as Prometheus and email messages.
-
-## VSCode Configuration
-
-If you are using Visual Studio Code (VSCode), you can run:
-
-```bash
-make vscode
-```
-
-This command installs the Yarn SDK for VSCode, ensuring compatibility with the Yarn Plug'n'Play (PnP) setup used by GoAlert. By default, VSCode extensions expect dependencies to be in `node_modules`, but Yarn PnP uses a different mechanism for dependency resolution. Running `make vscode` resolves this by configuring VSCode to work with Yarn PnP.
 
 ## External Traffic
 
@@ -162,7 +151,7 @@ make test-smoke
 
 #### Go Unit Tests
 
-All Go unit tests can be run with:
+Run both Go and UI unit tests with:
 
 ```bash
 make test-unit
@@ -176,9 +165,9 @@ go test ./path/to/package -v
 
 #### UI Unit Tests
 
-UI unit tests are located alongside the components they test, with the same filename appended with `.test.js`.
+UI unit tests are located alongside the code they test, for example `web/src/app/rotations/util.test.ts`.
 
-To run all UI unit tests independently of the Go unit tests, use:
+To run just the UI unit tests, use the `make jest` target, which runs Bun's test runner:
 
 ```bash
 make jest
@@ -193,7 +182,7 @@ make jest JEST_ARGS=--watch
 To run a specific test file:
 
 ```bash
-make jest JEST_ARGS=path/to/your.test.js
+bin/tools/bun test ./web/src/app/rotations/util.test.ts
 ```
 
 ### Generating Test Coverage Reports
@@ -220,7 +209,6 @@ Ensure that your system meets the following requirements:
 - **Operating System**: macOS, Linux, or Windows (with WSL2)
 - **Docker**: Install from [Docker's official website](https://www.docker.com/get-started)
 - **Go**: Download from [Go's official website](https://golang.org/dl/)
-- **Node.js**: Install from [Node.js official website](https://nodejs.org/en/download/)
 - **Make**: Typically pre-installed on macOS and Linux. For Windows, consider using [GNU Make for Windows](http://gnuwin32.sourceforge.net/packages/make.htm) or WSL2.
 
 ### Troubleshooting

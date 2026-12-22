@@ -60,6 +60,35 @@ curl -XPOST https://<example.goalert.me>/api/v2/generic/incoming?token=key-here&
 
 ---
 
+## Universal Integration Keys
+
+Universal Integration Keys accept JSON from external systems and use rules to decide what to do with each request. This integration type requires the `univ-keys` experimental flag.
+
+1. Open the service's **Integration Keys** tab, select **Create Integration Key**, and choose **Universal Integration Key** as the type.
+2. Open the key and select **Generate Auth Token**. Copy the token when it is displayed; the key details only show a hint afterward.
+3. Send a `POST` request to the URL shown on the key details page. The endpoint is `/api/v2/uik`. Send a JSON body and pass the generated token in the `Authorization: Bearer <token>` header.
+
+```bash
+curl --request POST 'https://goalert.example.com/api/v2/uik' \
+  --header "Authorization: Bearer ${GOALERT_UIK_TOKEN}" \
+  --header 'Content-Type: application/json' \
+  --data '{"severity":"critical","summary":"Disk space is low"}'
+```
+
+GoAlert returns `204 No Content` when processing succeeds, even if no actions run.
+
+### Rules and actions
+
+GoAlert evaluates rules in order. Each rule uses an [Expr](https://expr-lang.org/docs/language-definition) condition that must evaluate to true to match. By default, evaluation stops at the first matching rule. Select **Continue processing rules** to let later rules match and add their actions. **Default Actions** run only if no rules match.
+
+Actions can create or close an alert on the key's service, send a webhook, or send a signal to a supported destination. Action parameters can also use Expr. For the request above, use `req.body.severity == "critical"` as a rule condition and `req.body.summary` as the summary expression for an alert action. Expressions can also read query parameters through `req.query` (the first value per parameter) or `req.querya` (all values).
+
+### Rotating a token
+
+Select **Generate Secondary Token**, then update the sending system to use that token. Both tokens work during the transition. When the sender is using the new token, select **Promote Secondary Token** to make it primary and invalidate the old token.
+
+---
+
 ## Grafana
 
 Grafana provides basic alerting functionality for metrics.

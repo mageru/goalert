@@ -30,13 +30,13 @@ Be sure to run `make check` and `make test` before opening a PR to catch common 
 
 ### UI Change Guidelines
 
-- Complex logic should be broken out with corresponding unit tests (we use [Jest](https://jestjs.io/docs/en/using-matchers)) into the same directory. For example: [util.js](./web/src/app/rotations/util.js) and [util.test.js](./web/src/app/rotations/util.test.js).
-- New functionality should have an integration test (we use [Cypress](https://docs.cypress.io/guides/getting-started/writing-your-first-test.html#Write-a-simple-test) for these) testing the happy-path at a minimum. Examples [here](./web/src/cypress/integration/sidebar.ts), and [more information here](./web/src/cypress/README.md).
-- React components should follow React idioms, using common prop names, and having prop-types defined.
+- Put unit tests for complex logic alongside the code and run them with Bun. For example: [util.tsx](./web/src/app/rotations/util.tsx) and [util.test.ts](./web/src/app/rotations/util.test.ts).
+- New functionality should have a [Playwright](https://playwright.dev/docs/writing-tests) integration test covering the happy path at a minimum. See [service.spec.ts](./test/integration/service.spec.ts) for examples and the [development setup guide](./docs/development-setup.md#playwright-tests) for how to run the tests.
+- React components should follow React idioms, use common prop names, and define their prop types in TypeScript.
 
 ### Backend Change Guidelines
 
-- Use unit tests as a tool to validate complex logic. For [example](./schedule/rule/weekdayfilter_test.go).
+- Use unit tests as a tool to validate complex logic. For [example](./schedule/rule/rule_test.go).
 - New functionality should have a behavioral smoke test at a minimum. For [example](./test/smoke/simplenotification_test.go). Documentation on our smoke test framework can be found [here](./test/smoke/README.md).
 - Go code should [follow best practices](https://golang.org/doc/effective_go.html), exported functions/methods should be commented, etc..
 
@@ -46,6 +46,6 @@ GoAlert utilizes 3 main types of testing as tools for different purposes:
 
 - Unit tests are used for complicated logic and exhaustive edge-case testing and benchmarking. They live with the code being tested:
   - For backend code, a `_test.go` version of a file will contain relevant unit tests. More info [here](https://pkg.go.dev/testing)
-  - For UI code, a `.test.ts` version of a file will contain relevant unit tests. More info [here](https://jestjs.io/docs/getting-started).
+  - For UI code, look for files such as `util.test.ts`. See the [Bun test runner documentation](https://bun.com/docs/test).
 - Smoke tests (in `test/smoke`) are used to ensure main functionality and things like behavioral compatibility with future versions & DB migrations. These focus on hard guarantees like deliverability and preserving intent as the application and datastore evolves and changes over time.
-- Integration tests (currently under `web/src/cypress/integration`) are primarily used to validate happy-path flows work end-to-end, and any important/common error scenarios. They are focused on UX and high-level functionality.
+- Playwright integration tests in [`test/integration`](./test/integration) verify that happy-path flows and important error scenarios work end to end. They focus on UX and high-level functionality.

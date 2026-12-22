@@ -27,6 +27,27 @@ Triggered on the profile page by clicking "Send Test".
 }
 ```
 
+### Schedule On-Call Users
+
+Sent when a schedule's on-call notification rule runs and has a Webhook destination. A rule can run when the on-call users change or at a configured time. The payload lists everyone currently on call; `Users` is an empty array if no one is on call.
+
+```json
+{
+    "AppName": "GoAlert",
+    "Type": "ScheduleOnCallUsers",
+    "Users": [
+        {
+            "ID": "d0ac1ea5-035c-4d9b-9aa6-09435287ecd2",
+            "Name": "Example User",
+            "URL": "https://goalert.example.com/users/d0ac1ea5-035c-4d9b-9aa6-09435287ecd2"
+        }
+    ],
+    "ScheduleID": "3043de4a-4129-4cf5-92f9-06d86c3108fb",
+    "ScheduleName": "Example Schedule",
+    "ScheduleURL": "https://goalert.example.com/schedules/3043de4a-4129-4cf5-92f9-06d86c3108fb"
+}
+```
+
 ### Alert
 
 Triggered for notification of a single alert.
